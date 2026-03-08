@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: whiteboard-server
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGIN
+        # デプロイ後に Cloudflare Pages の URL を設定してください
+        # 例: https://your-whiteboard.pages.dev
+        value: "*"
